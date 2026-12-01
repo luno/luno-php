@@ -10,9 +10,19 @@ class CreateFundingAddress extends AbstractRequest
   protected $asset;
 
   /**
+   * An optional account_id to assign the new Receive Address to. If omitted, Receive Address will be assigned to the default account.
+   */
+  protected $account_id;
+
+  /**
    * An optional name for the new Receive Address
    */
   protected $name;
+
+  /**
+   * The blockchain network to use for the transaction. If none is provided the default network is used
+   */
+  protected $network;
   
   /**
    * @return string
@@ -34,6 +44,25 @@ class CreateFundingAddress extends AbstractRequest
   }
 
   /**
+   * @return int
+   */
+  public function getAccountId(): int
+  {
+    if (!isset($this->account_id)) {
+      return 0;
+    }
+    return $this->account_id;
+  }
+
+  /**
+   * @param int $accountId
+   */
+  public function setAccountId(int $accountId)
+  {
+    $this->account_id = $accountId;
+  }
+
+  /**
    * @return string
    */
   public function getName(): string
@@ -50,6 +79,25 @@ class CreateFundingAddress extends AbstractRequest
   public function setName(string $name)
   {
     $this->name = $name;
+  }
+
+  /**
+   * @return int
+   */
+  public function getNetwork(): int
+  {
+    if (!isset($this->network)) {
+      return 0;
+    }
+    return $this->network;
+  }
+
+  /**
+   * @param int $network
+   */
+  public function setNetwork(int $network)
+  {
+    $this->network = $network;
   }
 }
 

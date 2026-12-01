@@ -36,14 +36,24 @@ class Order
   protected $expiration_timestamp;
 
   /**
-   * Base amount of fees to be charged
+   * Base amount of fees to be charged, net of any rebate earned.
+   * 
+   * A negative value means the order earned a rebate that exceeds its fees.
    */
   protected $fee_base;
 
   /**
-   * Counter amount of fees to be charged
+   * Counter amount of fees to be charged, net of any rebate earned.
+   * 
+   * A negative value means the order earned a rebate that exceeds its fees.
    */
   protected $fee_counter;
+
+  /**
+   * Leverage multiplier used for the order. Only present when the order
+   * was placed using spot margin wallets; omitted otherwise.
+   */
+  protected $leverage;
 
   /**
    * Limit price to transact
@@ -60,6 +70,20 @@ class Order
    * Specifies the market.
    */
   protected $pair;
+
+  /**
+   * Base amount of rebate earned, this value is never negative.
+   * 
+   * Already deducted from `fee_base`. Only buy orders earn a base rebate.
+   */
+  protected $rebate_base;
+
+  /**
+   * Counter amount of rebate earned, this value is never negative.
+   * 
+   * Already deducted from `fee_counter`. Only sell orders earn a counter rebate.
+   */
+  protected $rebate_counter;
 
   /**
    * <code>PENDING</code> The order has been placed. Some trades may have
@@ -221,6 +245,25 @@ class Order
   }
 
   /**
+   * @return int
+   */
+  public function getLeverage(): int
+  {
+    if (!isset($this->leverage)) {
+      return 0;
+    }
+    return $this->leverage;
+  }
+
+  /**
+   * @param int $leverage
+   */
+  public function setLeverage(int $leverage)
+  {
+    $this->leverage = $leverage;
+  }
+
+  /**
    * @return float
    */
   public function getLimitPrice(): float
@@ -294,6 +337,44 @@ class Order
   public function setPair(string $pair)
   {
     $this->pair = $pair;
+  }
+
+  /**
+   * @return float
+   */
+  public function getRebateBase(): float
+  {
+    if (!isset($this->rebate_base)) {
+      return 0;
+    }
+    return $this->rebate_base;
+  }
+
+  /**
+   * @param float $rebateBase
+   */
+  public function setRebateBase(float $rebateBase)
+  {
+    $this->rebate_base = $rebateBase;
+  }
+
+  /**
+   * @return float
+   */
+  public function getRebateCounter(): float
+  {
+    if (!isset($this->rebate_counter)) {
+      return 0;
+    }
+    return $this->rebate_counter;
+  }
+
+  /**
+   * @param float $rebateCounter
+   */
+  public function setRebateCounter(float $rebateCounter)
+  {
+    $this->rebate_counter = $rebateCounter;
   }
 
   /**

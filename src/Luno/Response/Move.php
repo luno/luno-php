@@ -19,6 +19,10 @@ class Move extends AbstractResponse
    * balance.<br>
    * <code>FAILED</code> The move has failed. There could be many reasons for this but the most likely is that the
    * debit account doesn't have enough available funds to move.<br>
+   * CREATED MoveStatusCreated
+   * MOVING MoveStatusMoving
+   * SUCCESSFUL MoveStatusSuccessful
+   * FAILED MoveStatusFailed
    */
   protected $status;
   

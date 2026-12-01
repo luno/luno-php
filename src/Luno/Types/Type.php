@@ -7,6 +7,8 @@ class Type
   const LIMIT = "LIMIT";
   const MARKET = "MARKET";
   const STOP_LIMIT = "STOP_LIMIT";
+  const receive = "receive";
+  const send = "send";
 }
 
 // vi: ft=php

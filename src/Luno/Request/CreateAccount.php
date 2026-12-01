@@ -17,6 +17,12 @@ class CreateAccount extends AbstractRequest
    * The label to use for this account
    */
   protected $name;
+
+  /**
+   * The type to use for this account (if not provided, defaults to
+   * TRANSACTIONAL).
+   */
+  protected $account_type;
   
   /**
    * @return string
@@ -54,6 +60,25 @@ class CreateAccount extends AbstractRequest
   public function setName(string $name)
   {
     $this->name = $name;
+  }
+
+  /**
+   * @return string
+   */
+  public function getAccountType(): string
+  {
+    if (!isset($this->account_type)) {
+      return "";
+    }
+    return $this->account_type;
+  }
+
+  /**
+   * @param string $accountType
+   */
+  public function setAccountType(string $accountType)
+  {
+    $this->account_type = $accountType;
   }
 }
 
