@@ -10,6 +10,11 @@ class AccountBalance
   protected $account_id;
 
   /**
+   * The type for account
+   */
+  protected $account_type;
+
+  /**
    * Currency code for the asset held in this account.
    */
   protected $asset;
@@ -54,6 +59,25 @@ class AccountBalance
   public function setAccountId(string $accountId)
   {
     $this->account_id = $accountId;
+  }
+
+  /**
+   * @return string
+   */
+  public function getAccountType(): string
+  {
+    if (!isset($this->account_type)) {
+      return "";
+    }
+    return $this->account_type;
+  }
+
+  /**
+   * @param string $accountType
+   */
+  public function setAccountType(string $accountType)
+  {
+    $this->account_type = $accountType;
   }
 
   /**

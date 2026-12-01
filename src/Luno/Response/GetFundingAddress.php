@@ -10,6 +10,7 @@ class GetFundingAddress extends AbstractResponse
   protected $asset;
   protected $assigned_at;
   protected $name;
+  protected $network;
   protected $qr_code_uri;
   protected $receive_fee;
   protected $total_received;
@@ -127,6 +128,25 @@ class GetFundingAddress extends AbstractResponse
   public function setName(string $name)
   {
     $this->name = $name;
+  }
+
+  /**
+   * @return int
+   */
+  public function getNetwork(): int
+  {
+    if (!isset($this->network)) {
+      return 0;
+    }
+    return $this->network;
+  }
+
+  /**
+   * @param int $network
+   */
+  public function setNetwork(int $network)
+  {
+    $this->network = $network;
   }
 
   /**

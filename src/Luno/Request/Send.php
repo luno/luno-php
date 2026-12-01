@@ -27,6 +27,11 @@ class Send extends AbstractRequest
   protected $currency;
 
   /**
+   * Optional source account. In case of multiple accounts for a single currency, the source account that will provide the funds for the transaction may be specified. If omitted, the default account will be used.
+   */
+  protected $account_id;
+
+  /**
    * User description for the transaction to record on the account statement.
    */
   protected $description;
@@ -74,6 +79,11 @@ class Send extends AbstractRequest
    * This is only relevant when sending to an email address.
    */
   protected $message;
+
+  /**
+   * The blockchain network to use for the transaction. If none is provided the default network is used
+   */
+  protected $network;
   
   /**
    * @return string
@@ -130,6 +140,25 @@ class Send extends AbstractRequest
   public function setCurrency(string $currency)
   {
     $this->currency = $currency;
+  }
+
+  /**
+   * @return int
+   */
+  public function getAccountId(): int
+  {
+    if (!isset($this->account_id)) {
+      return 0;
+    }
+    return $this->account_id;
+  }
+
+  /**
+   * @param int $accountId
+   */
+  public function setAccountId(int $accountId)
+  {
+    $this->account_id = $accountId;
   }
 
   /**
@@ -301,6 +330,25 @@ class Send extends AbstractRequest
   public function setMessage(string $message)
   {
     $this->message = $message;
+  }
+
+  /**
+   * @return int
+   */
+  public function getNetwork(): int
+  {
+    if (!isset($this->network)) {
+      return 0;
+    }
+    return $this->network;
+  }
+
+  /**
+   * @param int $network
+   */
+  public function setNetwork(int $network)
+  {
+    $this->network = $network;
   }
 }
 

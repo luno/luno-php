@@ -23,6 +23,13 @@ class ListOrdersV2 extends AbstractRequest
    * Filter to only orders of this currency pair.
    */
   protected $pair;
+
+  /**
+   * Filter to only orders that settle in this currency.
+   * 
+   * Orders placed before the settlement currency was recorded are excluded, even if they settled in this currency.
+   */
+  protected $settlement_currency;
   
   /**
    * @return bool
@@ -98,6 +105,25 @@ class ListOrdersV2 extends AbstractRequest
   public function setPair(string $pair)
   {
     $this->pair = $pair;
+  }
+
+  /**
+   * @return string
+   */
+  public function getSettlementCurrency(): string
+  {
+    if (!isset($this->settlement_currency)) {
+      return "";
+    }
+    return $this->settlement_currency;
+  }
+
+  /**
+   * @param string $settlementCurrency
+   */
+  public function setSettlementCurrency(string $settlementCurrency)
+  {
+    $this->settlement_currency = $settlementCurrency;
   }
 }
 

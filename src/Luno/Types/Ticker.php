@@ -33,6 +33,8 @@ class Ticker
    * <code>POSTONLY</code> when the market has been suspended and only post-only orders will be accepted
    * 
    * <code>DISABLED</code> when the market is shutdown and no orders can be accepted
+   * 
+   * <code>UNKNOWN</code> the market status could not be determined. This is a temporary state.
    */
   protected $status;
 

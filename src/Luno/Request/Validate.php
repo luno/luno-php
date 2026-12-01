@@ -7,6 +7,8 @@ class Validate extends AbstractRequest
   /**
    * Destination address or email address.
    * 
+   * Required for <code>send</code> requests.
+   * 
    * <b>Note</b>:
    * <ul>
    * <li>Ethereum addresses must be
@@ -17,84 +19,152 @@ class Validate extends AbstractRequest
   protected $address;
 
   /**
-   * Currency is the currency associated with the address.
-   */
-  protected $currency;
-
-  /**
    * AddressName is the optional name under which to store the address as in the address book.
+   * 
+   * Applies to <code>send</code> requests only.
    */
   protected $address_name;
 
   /**
-   * BeneficiaryName is the name of the beneficial owner if is it is a private address
+   * BeneficiaryName is the name of the counterparty if is it is a private address.
+   * Required when is_legal_entity is false, depending on your account's compliance
+   * requirements.
+   * 
+   * Applies to both <code>send</code> and <code>receive</code> requests.
    */
   protected $beneficiary_name;
 
   /**
-   * Country is the ISO 3166-1 country code of the beneficial owner of the address
+   * Country is the ISO 3166-1 country code of the counterparty. Required
+   * depending on your account's compliance requirements.
+   * 
+   * Applies to both <code>send</code> and <code>receive</code> requests.
    */
   protected $country;
 
   /**
-   * DateOfBirth is the date of birth of the (non-institutional) beneficial owner of the address in the form "YYYY-MM-DD"
+   * Currency is the currency associated with the address.
+   * 
+   * Applies to <code>send</code> requests only.
+   */
+  protected $currency;
+
+  /**
+   * DateOfBirth is the date of birth of the (non-institutional) counterparty
+   * in the form "YYYY-MM-DD". Required when <code>is_legal_entity</code> is false, depending on
+   * your account's compliance requirements.
+   * 
+   * Applies to both <code>send</code> and <code>receive</code> requests.
    */
   protected $date_of_birth;
 
   /**
    * Optional XRP destination tag. Note that HasDestinationTag must be true if this value is provided.
+   * Required when currency is XRP.
+   * 
+   * Applies to <code>send</code> requests only.
    */
   protected $destination_tag;
 
   /**
+   * ExchangeName is the name of the exchange that the funds were sent from.
+   * 
+   * Applies to <code>receive</code> requests only. Required when <code>is_private_wallet</code> is false.
+   */
+  protected $exchange_name;
+
+  /**
    * Optional boolean flag indicating that a XRP destination tag is provided (even if zero).
+   * Required when currency is XRP.
+   * 
+   * Applies to <code>send</code> requests only.
    */
   protected $has_destination_tag;
 
   /**
-   * InstitutionName is the name of the beneficial owner if is it is a legal entities address
+   * InstitutionName is the name of the counterparty if is it is a legal entities address.
+   * Required when is_legal_entity is true, depending on your account's compliance
+   * requirements.
+   * 
+   * Applies to both <code>send</code> and <code>receive</code> requests.
    */
   protected $institution_name;
 
   /**
-   * IsLegalEntity indicates if the address is for a legal entity and not a private beneficiary.
+   * IsLegalEntity indicates if the address is for a legal entity and not a private counterparty.
    * If this field is true then the fields BeneficiaryName, Nationality & DateOfBirth should be empty but the
    * fields InstitutionName and Country should be populated.
    * If this field is false and IsSelfSend is false (or empty) then the field InstitutionName should be empty but the
    * fields BeneficiaryName, Nationality & DateOfBirth and Country should be populated.
+   * 
+   * Applies to both <code>send</code> and <code>receive</code> requests.
    */
   protected $is_legal_entity;
 
   /**
    * IsPrivateWallet indicates if the address is for private wallet and not held at an exchange.
+   * 
+   * Applies to both <code>send</code> and <code>receive</code> requests.
    */
   protected $is_private_wallet;
 
   /**
    * IsSelfSend to indicate that the address belongs to the customer.
-   * If this field is true then the remaining omitempty fields should not
+   * If this field is true then the remaining optional fields should not
    * be populated.
+   * 
+   * Applies to both <code>send</code> and <code>receive</code> requests.
    */
   protected $is_self_send;
 
   /**
    * Optional memo string used to provide account information for ATOM, etc. where it holds "account" information
-   * for a generic address.
+   * for a generic address. Required for currencies that use memo-based addressing.
+   * 
+   * Applies to <code>send</code> requests only.
    */
   protected $memo;
 
   /**
-   * Nationality ISO 3166-1 country code of the nationality of the (non-institutional) beneficial owner of the address
+   * Nationality ISO 3166-1 country code of the nationality of the (non-institutional)
+   * counterparty. Required when <code>is_legal_entity</code> is false, depending on
+   * your account's compliance requirements.
+   * 
+   * Applies to both <code>send</code> and <code>receive</code> requests.
    */
   protected $nationality;
 
   /**
-   * PhysicalAddress is the legal physical address of the beneficial owner of the crypto address
+   * PaymentID is the Luno payment id of a transaction that has been quarantined.
+   * 
+   * This field is required only for <code>receive</code> validation requests.
+   * 
+   * PaymentID is discoverable through the `List pending transactions` request.
+   */
+  protected $payment_id;
+
+  /**
+   * PhysicalAddress is the legal physical address of the counterparty's crypto
+   * address. Required depending on your account's compliance requirements.
+   * 
+   * Applies to both <code>send</code> and <code>receive</code> requests.
    */
   protected $physical_address;
 
   /**
-   * PrivateWalletName is the name of the private wallet
+   * Type is the optional input for the direction of the payment, send or receive.
+   * 
+   * <code>send</code> screens and registers the counterparty's address as the destination of an outgoing send (the default).
+   * 
+   * <code>receive</code> submits originator identity information to resolve a quarantined deposit.
+   */
+  protected $type;
+
+  /**
+   * PrivateWalletName is the name of the private wallet. Required when <code>is_private_wallet</code> is
+   * true, depending on your account's compliance requirements.
+   * 
+   * Applies to both <code>send</code> and <code>receive</code> requests.
    */
   protected $wallet_name;
   
@@ -115,25 +185,6 @@ class Validate extends AbstractRequest
   public function setAddress(string $address)
   {
     $this->address = $address;
-  }
-
-  /**
-   * @return string
-   */
-  public function getCurrency(): string
-  {
-    if (!isset($this->currency)) {
-      return "";
-    }
-    return $this->currency;
-  }
-
-  /**
-   * @param string $currency
-   */
-  public function setCurrency(string $currency)
-  {
-    $this->currency = $currency;
   }
 
   /**
@@ -196,6 +247,25 @@ class Validate extends AbstractRequest
   /**
    * @return string
    */
+  public function getCurrency(): string
+  {
+    if (!isset($this->currency)) {
+      return "";
+    }
+    return $this->currency;
+  }
+
+  /**
+   * @param string $currency
+   */
+  public function setCurrency(string $currency)
+  {
+    $this->currency = $currency;
+  }
+
+  /**
+   * @return string
+   */
   public function getDateOfBirth(): string
   {
     if (!isset($this->date_of_birth)) {
@@ -229,6 +299,25 @@ class Validate extends AbstractRequest
   public function setDestinationTag(int $destinationTag)
   {
     $this->destination_tag = $destinationTag;
+  }
+
+  /**
+   * @return string
+   */
+  public function getExchangeName(): string
+  {
+    if (!isset($this->exchange_name)) {
+      return "";
+    }
+    return $this->exchange_name;
+  }
+
+  /**
+   * @param string $exchangeName
+   */
+  public function setExchangeName(string $exchangeName)
+  {
+    $this->exchange_name = $exchangeName;
   }
 
   /**
@@ -365,6 +454,25 @@ class Validate extends AbstractRequest
   }
 
   /**
+   * @return int
+   */
+  public function getPaymentId(): int
+  {
+    if (!isset($this->payment_id)) {
+      return 0;
+    }
+    return $this->payment_id;
+  }
+
+  /**
+   * @param int $paymentId
+   */
+  public function setPaymentId(int $paymentId)
+  {
+    $this->payment_id = $paymentId;
+  }
+
+  /**
    * @return string
    */
   public function getPhysicalAddress(): string
@@ -381,6 +489,25 @@ class Validate extends AbstractRequest
   public function setPhysicalAddress(string $physicalAddress)
   {
     $this->physical_address = $physicalAddress;
+  }
+
+  /**
+   * @return string
+   */
+  public function getType(): string
+  {
+    if (!isset($this->type)) {
+      return "";
+    }
+    return $this->type;
+  }
+
+  /**
+   * @param string $type
+   */
+  public function setType(string $type)
+  {
+    $this->type = $type;
   }
 
   /**

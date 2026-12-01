@@ -20,12 +20,16 @@ class TradeV2
   protected $counter;
 
   /**
-   * Base amount of fees charged
+   * Base amount of fees charged, net of any rebate earned.
+   * 
+   * A negative value means the trade earned a rebate that exceeds its fees.
    */
   protected $fee_base;
 
   /**
-   * Counter amount of fees charged
+   * Counter amount of fees charged, net of any rebate earned.
+   * 
+   * A negative value means the trade earned a rebate that exceeds its fees.
    */
   protected $fee_counter;
   protected $is_buy;
@@ -44,12 +48,31 @@ class TradeV2
    * Order price
    */
   protected $price;
+
+  /**
+   * Base amount of rebate earned, this value is never negative.
+   * 
+   * Already deducted from `fee_base`. Only the buying side earns a base rebate.
+   */
+  protected $rebate_base;
+
+  /**
+   * Counter amount of rebate earned, this value is never negative.
+   * 
+   * Already deducted from `fee_counter`. Only the selling side earns a counter rebate.
+   */
+  protected $rebate_counter;
   protected $sequence;
 
   /**
    * Unix timestamp in milliseconds
    */
   protected $timestamp;
+
+  /**
+   * Unique trade identifier
+   */
+  protected $trade_id;
 
   /**
    * Order type
@@ -233,6 +256,44 @@ class TradeV2
   }
 
   /**
+   * @return float
+   */
+  public function getRebateBase(): float
+  {
+    if (!isset($this->rebate_base)) {
+      return 0;
+    }
+    return $this->rebate_base;
+  }
+
+  /**
+   * @param float $rebateBase
+   */
+  public function setRebateBase(float $rebateBase)
+  {
+    $this->rebate_base = $rebateBase;
+  }
+
+  /**
+   * @return float
+   */
+  public function getRebateCounter(): float
+  {
+    if (!isset($this->rebate_counter)) {
+      return 0;
+    }
+    return $this->rebate_counter;
+  }
+
+  /**
+   * @param float $rebateCounter
+   */
+  public function setRebateCounter(float $rebateCounter)
+  {
+    $this->rebate_counter = $rebateCounter;
+  }
+
+  /**
    * @return int
    */
   public function getSequence(): int
@@ -268,6 +329,25 @@ class TradeV2
   public function setTimestamp(int $timestamp)
   {
     $this->timestamp = $timestamp;
+  }
+
+  /**
+   * @return string
+   */
+  public function getTradeId(): string
+  {
+    if (!isset($this->trade_id)) {
+      return "";
+    }
+    return $this->trade_id;
+  }
+
+  /**
+   * @param string $tradeId
+   */
+  public function setTradeId(string $tradeId)
+  {
+    $this->trade_id = $tradeId;
   }
 
   /**

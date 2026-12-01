@@ -27,7 +27,7 @@ class PostMarketOrder extends AbstractRequest
 
   /**
    * Client order ID.
-   * May only contain alphanumeric (0-9, a-z, or A-Z) and special characters (_ ; , . -). Maximum length: 255.
+   * May only contain alphanumeric (0-9, a-z, or A-Z) and special characters (_ ; , . -). Maximum length: 100.
    * It will be available in read endpoints, so you can use it to reconcile Luno with your internal system.
    * Values must be unique across all your successful order creation endpoint calls; trying to create an order
    * with the same `client_order_id` as one of your past orders will result in a HTTP 409 Conflict response.
@@ -43,6 +43,13 @@ class PostMarketOrder extends AbstractRequest
    * For a <code>BUY</code> order: amount of the counter currency to use (e.g. how much EUR to use to buy BTC in the BTC/EUR market)
    */
   protected $counter_volume;
+
+  /**
+   * The asset the order settles in, for a pair that settles in more than one asset (for example `ZAR` or `ZARU`).
+   * If omitted and no `counter_account_id` is given, the default wallet in the pair's counter currency is used.
+   * If `counter_account_id` is also given, that account must be in this asset.
+   */
+  protected $settlement_currency;
 
   /**
    * Unix timestamp in milliseconds of when the request was created and sent.
@@ -186,6 +193,25 @@ class PostMarketOrder extends AbstractRequest
   public function setCounterVolume(float $counterVolume)
   {
     $this->counter_volume = $counterVolume;
+  }
+
+  /**
+   * @return string
+   */
+  public function getSettlementCurrency(): string
+  {
+    if (!isset($this->settlement_currency)) {
+      return "";
+    }
+    return $this->settlement_currency;
+  }
+
+  /**
+   * @param string $settlementCurrency
+   */
+  public function setSettlementCurrency(string $settlementCurrency)
+  {
+    $this->settlement_currency = $settlementCurrency;
   }
 
   /**
