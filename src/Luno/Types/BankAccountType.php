@@ -4,7 +4,7 @@ namespace Luno\Types;
 
 class BankAccountType
 {
-  const Current/Cheque = "Current/Cheque";
+  const CURRENT_CHEQUE ="Current/Cheque";
   const Savings = "Savings";
   const Transmission = "Transmission";
 }
