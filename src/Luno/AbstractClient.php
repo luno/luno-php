@@ -97,7 +97,7 @@ abstract class AbstractClient
       ]
     ];
     if ($method == 'GET') {
-      $options['query'] = $reqMap;
+      $options['query'] = $this->buildQuery($reqMap);
     } else {
       $options['form_params'] = $reqMap;
     }
@@ -116,6 +116,26 @@ abstract class AbstractClient
     }
 
     return $json;
+  }
+
+  /**
+   * Builds a query string in which array values repeat the key
+   * (e.g. assets=XBT&assets=ETH), as the Luno API expects, instead of the
+   * indexed form (assets[0]=XBT&assets[1]=ETH) that http_build_query produces
+   * and the API ignores.
+   */
+  private function buildQuery(?array $params): string
+  {
+    $parts = [];
+    foreach ($params ?? [] as $key => $value) {
+      foreach (is_array($value) ? $value : [$value] as $item) {
+        $part = http_build_query([$key => $item], '', '&', PHP_QUERY_RFC3986);
+        if ($part !== '') {
+          $parts[] = $part;
+        }
+      }
+    }
+    return implode('&', $parts);
   }
 
   private function maybeThrowError($json)

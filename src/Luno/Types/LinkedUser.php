@@ -64,7 +64,7 @@ class LinkedUser
   }
 
   /**
-   * @return \Luno\Types\string[]
+   * @return string[]
    */
   public function getPermissions(): array
   {
@@ -75,7 +75,7 @@ class LinkedUser
   }
 
   /**
-   * @param \Luno\Types\string[] $permissions
+   * @param string[] $permissions
    */
   public function setPermissions(array $permissions)
   {

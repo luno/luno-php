@@ -108,7 +108,7 @@ class MarketInfo
   }
 
   /**
-   * @return \Luno\Types\string[]
+   * @return string[]
    */
   public function getAllowedSettlementAssets(): array
   {
@@ -119,7 +119,7 @@ class MarketInfo
   }
 
   /**
-   * @param \Luno\Types\string[] $allowedSettlementAssets
+   * @param string[] $allowedSettlementAssets
    */
   public function setAllowedSettlementAssets(array $allowedSettlementAssets)
   {

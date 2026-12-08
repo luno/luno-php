@@ -20,7 +20,7 @@ class GetBalances extends AbstractRequest
   protected $assets;
   
   /**
-   * @return \Luno\Types\string[]
+   * @return string[]
    */
   public function getAccountType(): array
   {
@@ -31,7 +31,7 @@ class GetBalances extends AbstractRequest
   }
 
   /**
-   * @param \Luno\Types\string[] $accountType
+   * @param string[] $accountType
    */
   public function setAccountType(array $accountType)
   {
@@ -39,7 +39,7 @@ class GetBalances extends AbstractRequest
   }
 
   /**
-   * @return \Luno\Types\string[]
+   * @return string[]
    */
   public function getAssets(): array
   {
@@ -50,7 +50,7 @@ class GetBalances extends AbstractRequest
   }
 
   /**
-   * @param \Luno\Types\string[] $assets
+   * @param string[] $assets
    */
   public function setAssets(array $assets)
   {
