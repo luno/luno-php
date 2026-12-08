@@ -304,10 +304,12 @@ class Client extends AbstractClient
    * LinkedUsers makes a call to GET /api/1/users/linked.
    *
    * Returns a list of users linked to this API key with additional permissions.
+   * 
+   * Permissions required: <code>MP_None</code>
    */ 
   public function LinkedUsers(Request\LinkedUsers $req): Response\LinkedUsers
   {
-    $res = $this->do("GET", "/api/1/users/linked", $req, false);
+    $res = $this->do("GET", "/api/1/users/linked", $req, true);
     $mapper = new \JsonMapper();
     return $mapper->map($res, new Response\LinkedUsers);
   }
