@@ -41,6 +41,12 @@ class CreateWithdrawal extends AbstractRequest
    * Deprecated: We don't allow custom references and will remove this soon.
    */
   protected $reference;
+
+  /**
+   * Optional source account ID representing the account from which the Withdrawal will be made,
+   * fall back to the default account if not provided.
+   */
+  protected $source_account_id;
   
   /**
    * @return float
@@ -154,6 +160,25 @@ class CreateWithdrawal extends AbstractRequest
   public function setReference(string $reference)
   {
     $this->reference = $reference;
+  }
+
+  /**
+   * @return int
+   */
+  public function getSourceAccountId(): int
+  {
+    if (!isset($this->source_account_id)) {
+      return 0;
+    }
+    return $this->source_account_id;
+  }
+
+  /**
+   * @param int $sourceAccountId
+   */
+  public function setSourceAccountId(int $sourceAccountId)
+  {
+    $this->source_account_id = $sourceAccountId;
   }
 }
 

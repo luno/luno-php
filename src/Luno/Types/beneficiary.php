@@ -4,14 +4,49 @@ namespace Luno\Types;
 
 class beneficiary
 {
+  /**
+   * Bank branch code
+   */
   protected $bank_account_branch;
+
+  /**
+   * Beneficiary bank account number
+   */
   protected $bank_account_number;
+
+  /**
+   * Bank account type
+   */
   protected $bank_account_type;
+
+  /**
+   * Bank country of origin
+   */
   protected $bank_country;
+
+  /**
+   * Bank SWIFT code
+   */
   protected $bank_name;
+
+  /**
+   * The owner of the recipient account
+   */
   protected $bank_recipient;
+
+  /**
+   * Time of beneficiary creation
+   */
   protected $created_at;
+
+  /**
+   * Unique id referencing beneficiary
+   */
   protected $id;
+
+  /**
+   * If the bank account supports fast withdrawals
+   */
   protected $supports_fast_withdrawals;
   
   /**

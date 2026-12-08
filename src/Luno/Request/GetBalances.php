@@ -5,6 +5,13 @@ namespace Luno\Request;
 class GetBalances extends AbstractRequest
 {
   /**
+   * Only return balances for wallets of these types (if not provided, all
+   * account types are returned). To filter by multiple types, pass the
+   * parameter multiple times, e.g. `account_type=SPOT&account_type=SPOT_MARGIN`.
+   */
+  protected $account_type;
+
+  /**
    * Only return balances for wallets with these currencies (if not provided,
    * all balances will be returned). To request balances for multiple currencies,
    * pass the parameter multiple times,
@@ -13,7 +20,26 @@ class GetBalances extends AbstractRequest
   protected $assets;
   
   /**
-   * @return \Luno\Types\string[]
+   * @return string[]
+   */
+  public function getAccountType(): array
+  {
+    if (!isset($this->account_type)) {
+      return [];
+    }
+    return $this->account_type;
+  }
+
+  /**
+   * @param string[] $accountType
+   */
+  public function setAccountType(array $accountType)
+  {
+    $this->account_type = $accountType;
+  }
+
+  /**
+   * @return string[]
    */
   public function getAssets(): array
   {
@@ -24,7 +50,7 @@ class GetBalances extends AbstractRequest
   }
 
   /**
-   * @param \Luno\Types\string[] $assets
+   * @param string[] $assets
    */
   public function setAssets(array $assets)
   {

@@ -7,6 +7,8 @@ class TradingStatus
   const POST_ONLY = "POST_ONLY";
   const ACTIVE = "ACTIVE";
   const SUSPENDED = "SUSPENDED";
+  const UNAVAILABLE = "UNAVAILABLE";
+  const UNKNOWN = "UNKNOWN";
 }
 
 // vi: ft=php

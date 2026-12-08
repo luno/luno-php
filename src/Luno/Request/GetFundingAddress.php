@@ -14,6 +14,11 @@ class GetFundingAddress extends AbstractRequest
    * default address will be used.
    */
   protected $address;
+
+  /**
+   * The blockchain network to use for the transaction. If none is provided the default network is used
+   */
+  protected $network;
   
   /**
    * @return string
@@ -51,6 +56,25 @@ class GetFundingAddress extends AbstractRequest
   public function setAddress(string $address)
   {
     $this->address = $address;
+  }
+
+  /**
+   * @return int
+   */
+  public function getNetwork(): int
+  {
+    if (!isset($this->network)) {
+      return 0;
+    }
+    return $this->network;
+  }
+
+  /**
+   * @param int $network
+   */
+  public function setNetwork(int $network)
+  {
+    $this->network = $network;
   }
 }
 

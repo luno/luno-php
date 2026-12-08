@@ -5,25 +5,9 @@ namespace Luno\Types;
 class Transaction
 {
   protected $account_id;
-
-  /**
-   * Amount available
-   */
   protected $available;
-
-  /**
-   * Change in amount available
-   */
   protected $available_delta;
-
-  /**
-   * Account balance
-   */
   protected $balance;
-
-  /**
-   * Change in balance
-   */
   protected $balance_delta;
   protected $currency;
 
@@ -45,8 +29,17 @@ class Transaction
    * <code>FEE</code> when transaction is towards Luno fees<br>
    * <code>TRANSFER</code> when the transaction is a one way flow of funds, e.g. a deposit or crypto send<br>
    * <code>EXCHANGE</code> when the transaction is part of a two way exchange, e.g. a trade or instant buy
+   * FEE KindFee when transaction is towards Luno fees
+   * TRANSFER KindTransfer when the transaction is a one way flow of funds
+   * EXCHANGE KindExchange when the transaction is part of a two way exchange
+   * INTEREST KindInterest when the transaction is an interest payment.
    */
   protected $kind;
+
+  /**
+   * A returned reference id in calls such as quarantined travel rule receives
+   */
+  protected $payment_id;
 
   /**
    * A unique reference for the transaction this statement entry relates to.
@@ -249,6 +242,25 @@ class Transaction
   public function setKind(string $kind)
   {
     $this->kind = $kind;
+  }
+
+  /**
+   * @return int
+   */
+  public function getPaymentId(): int
+  {
+    if (!isset($this->payment_id)) {
+      return 0;
+    }
+    return $this->payment_id;
+  }
+
+  /**
+   * @param int $paymentId
+   */
+  public function setPaymentId(int $paymentId)
+  {
+    $this->payment_id = $paymentId;
   }
 
   /**

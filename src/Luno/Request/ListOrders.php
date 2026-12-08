@@ -15,6 +15,11 @@ class ListOrders extends AbstractRequest
   protected $limit;
 
   /**
+   * Filter to only orders placed using spot margin wallets.
+   */
+  protected $margin_only;
+
+  /**
    * Filter to only orders of this currency pair
    */
   protected $pair;
@@ -60,6 +65,25 @@ class ListOrders extends AbstractRequest
   public function setLimit(int $limit)
   {
     $this->limit = $limit;
+  }
+
+  /**
+   * @return bool
+   */
+  public function getMarginOnly(): bool
+  {
+    if (!isset($this->margin_only)) {
+      return false;
+    }
+    return $this->margin_only;
+  }
+
+  /**
+   * @param bool $marginOnly
+   */
+  public function setMarginOnly(bool $marginOnly)
+  {
+    $this->margin_only = $marginOnly;
   }
 
   /**

@@ -20,6 +20,20 @@ class Client extends AbstractClient
   }
 
   /**
+   * Convert makes a call to POST /api/exchange/1/convert.
+   *
+   * Instantly convert between two currencies. Only conversions between ZAR and ZARU are supported. Conversions will be done at a 1:1 rate.
+   * 
+   * Permissions required: <code>MP_Transfers</code>
+   */ 
+  public function Convert(Request\Convert $req): Response\Convert
+  {
+    $res = $this->do("POST", "/api/exchange/1/convert", $req, true);
+    $mapper = new \JsonMapper();
+    return $mapper->map($res, new Response\Convert);
+  }
+
+  /**
    * CreateAccount makes a call to POST /api/1/accounts.
    *
    * This request creates an Account for the specified currency.  Please note that the balances for the Account will be displayed based on the <code>asset</code> value, which is the currency the Account is based on.
@@ -31,6 +45,20 @@ class Client extends AbstractClient
     $res = $this->do("POST", "/api/1/accounts", $req, true);
     $mapper = new \JsonMapper();
     return $mapper->map($res, new Response\CreateAccount);
+  }
+
+  /**
+   * CreateBeneficiary makes a call to POST /api/1/beneficiaries.
+   *
+   * Create a new beneficiary.
+   * 
+   * Permissions required: <code>Perm_W_Beneficiaries</code>
+   */ 
+  public function CreateBeneficiary(Request\CreateBeneficiary $req): Response\CreateBeneficiary
+  {
+    $res = $this->do("POST", "/api/1/beneficiaries", $req, true);
+    $mapper = new \JsonMapper();
+    return $mapper->map($res, new Response\CreateBeneficiary);
   }
 
   /**
@@ -61,6 +89,20 @@ class Client extends AbstractClient
     $res = $this->do("POST", "/api/1/withdrawals", $req, true);
     $mapper = new \JsonMapper();
     return $mapper->map($res, new Response\CreateWithdrawal);
+  }
+
+  /**
+   * DeleteBeneficiary makes a call to DELETE /api/1/beneficiaries/{id}.
+   *
+   * Delete a beneficiary
+   * 
+   * Permissions required: <code>Perm_W_Beneficiaries</code>
+   */ 
+  public function DeleteBeneficiary(Request\DeleteBeneficiary $req): Response\DeleteBeneficiary
+  {
+    $res = $this->do("DELETE", "/api/1/beneficiaries/{id}", $req, true);
+    $mapper = new \JsonMapper();
+    return $mapper->map($res, new Response\DeleteBeneficiary);
   }
 
   /**
@@ -259,17 +301,31 @@ class Client extends AbstractClient
   }
 
   /**
-   * ListBeneficiariesResponse makes a call to GET /api/1/beneficiaries.
+   * LinkedUsers makes a call to GET /api/1/users/linked.
+   *
+   * Returns a list of users linked to this API key with additional permissions.
+   * 
+   * Permissions required: <code>MP_None</code>
+   */ 
+  public function LinkedUsers(Request\LinkedUsers $req): Response\LinkedUsers
+  {
+    $res = $this->do("GET", "/api/1/users/linked", $req, true);
+    $mapper = new \JsonMapper();
+    return $mapper->map($res, new Response\LinkedUsers);
+  }
+
+  /**
+   * ListBeneficiaries makes a call to GET /api/1/beneficiaries.
    *
    * Returns a list of bank beneficiaries.
    * 
    * Permissions required: <code>Perm_R_Beneficiaries</code>
    */ 
-  public function ListBeneficiariesResponse(Request\ListBeneficiariesResponse $req): Response\ListBeneficiariesResponse
+  public function ListBeneficiaries(Request\ListBeneficiaries $req): Response\ListBeneficiaries
   {
     $res = $this->do("GET", "/api/1/beneficiaries", $req, true);
     $mapper = new \JsonMapper();
-    return $mapper->map($res, new Response\ListBeneficiariesResponse);
+    return $mapper->map($res, new Response\ListBeneficiaries);
   }
 
   /**
@@ -309,6 +365,8 @@ class Client extends AbstractClient
    * Returns a list of the most recently placed orders ordered from newest to
    * oldest. This endpoint will list up to 100 most recent open orders by
    * default.
+   * 
+   * <b>Please note:</b> This data is archived 100 days after an exchange order is completed.
    * 
    * Permissions required: <Code>Perm_R_Orders</Code>
    */ 
@@ -476,6 +534,9 @@ class Client extends AbstractClient
    * your default base currency or counter currency account will be used.
    * You can find your Account IDs by calling the <a href="#operation/getBalances">Balances</a> API.
    * 
+   * For a pair that settles in more than one asset, set <code>settlement_currency</code> to choose the counter asset
+   * of the default account. If you also set <code>counter_account_id</code>, that account must be in this asset.
+   * 
    * Permissions required: <code>Perm_W_Orders</code>
    */ 
   public function PostLimitOrder(Request\PostLimitOrder $req): Response\PostLimitOrder
@@ -495,6 +556,9 @@ class Client extends AbstractClient
    * 
    * If no <code>base_account_id</code> or <code>counter_account_id</code> are specified, the default base currency or counter currency account will be used.
    * Users can find their account IDs by calling the <a href="#operation/getBalances">Balances</a> request.
+   * 
+   * For a pair that settles in more than one asset, set <code>settlement_currency</code> to choose the counter asset
+   * of the default account. If you also set <code>counter_account_id</code>, that account must be in this asset.
    * 
    * Permissions required: <code>Perm_W_Orders</code>
    */ 
@@ -540,6 +604,20 @@ class Client extends AbstractClient
   }
 
   /**
+   * SendNetworks makes a call to GET /api/1/send/networks.
+   *
+   * Returns a list of supported send networks for the user and currency. The network identifiers are to be used in the `POST /api/1/send` call.
+   * 
+   * Permissions required: <code>MP_None</code>
+   */ 
+  public function SendNetworks(Request\SendNetworks $req): Response\SendNetworks
+  {
+    $res = $this->do("GET", "/api/1/send/networks", $req, true);
+    $mapper = new \JsonMapper();
+    return $mapper->map($res, new Response\SendNetworks);
+  }
+
+  /**
    * StopOrder makes a call to POST /api/1/stoporder.
    *
    * Request to cancel an Order.
@@ -573,8 +651,10 @@ class Client extends AbstractClient
   /**
    * Validate makes a call to POST /api/1/address/validate.
    *
-   * Validate receive addresses, to which a customer wishes to make cryptocurrency sends, are verified under covering
-   * regulatory requirements for the customer such as travel rules.
+   * Validates a counterparty against regulatory requirements such as travel rules. With type "send" (the
+   * default), this screens and registers the counterparty's address as the destination of an
+   * outgoing send. With type "receive", this submits originator identity information to resolve a quarantined deposit;
+   * A 200 response confirms the validation request has been received.
    * 
    * Permissions required: <code>Perm_W_Send</code>
    */ 

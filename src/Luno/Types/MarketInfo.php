@@ -5,6 +5,17 @@ namespace Luno\Types;
 class MarketInfo
 {
   /**
+   * Whether orders on this market can settle in an alternate asset (unified settlement). Omitted when false.
+   */
+  protected $allow_unified_assets;
+
+  /**
+   * Assets the market is configured to settle in, the counter currency first. Omitted unless
+   * allow_unified_assets is true.
+   */
+  protected $allowed_settlement_assets;
+
+  /**
    * Base currency code
    */
   protected $base_currency;
@@ -59,6 +70,16 @@ class MarketInfo
    * <code>SUSPENDED</code> Trading has been temporarily suspended due to very
    * high volatility. When in this status, orders can only be posted as
    * post-only.<br>
+   * <code>UNAVAILABLE</code> The market exists but is not available for trading,
+   * for example while it is under maintenance. When in this status, new orders
+   * are rejected.<br>
+   * <code>Unknown</code> Trading status is unknown. This could indicate a temporary error
+   * on the market and should resolve shortly.
+   * POST_ONLY TradingStatusPostOnly
+   * ACTIVE TradingStatusActive
+   * SUSPENDED TradingStatusSuspended
+   * UNAVAILABLE TradingStatusUnavailable
+   * UNKNOWN TradingStatusUnknown
    */
   protected $trading_status;
 
@@ -67,6 +88,44 @@ class MarketInfo
    */
   protected $volume_scale;
   
+  /**
+   * @return bool
+   */
+  public function getAllowUnifiedAssets(): bool
+  {
+    if (!isset($this->allow_unified_assets)) {
+      return false;
+    }
+    return $this->allow_unified_assets;
+  }
+
+  /**
+   * @param bool $allowUnifiedAssets
+   */
+  public function setAllowUnifiedAssets(bool $allowUnifiedAssets)
+  {
+    $this->allow_unified_assets = $allowUnifiedAssets;
+  }
+
+  /**
+   * @return string[]
+   */
+  public function getAllowedSettlementAssets(): array
+  {
+    if (!isset($this->allowed_settlement_assets)) {
+      return [];
+    }
+    return $this->allowed_settlement_assets;
+  }
+
+  /**
+   * @param string[] $allowedSettlementAssets
+   */
+  public function setAllowedSettlementAssets(array $allowedSettlementAssets)
+  {
+    $this->allowed_settlement_assets = $allowedSettlementAssets;
+  }
+
   /**
    * @return string
    */

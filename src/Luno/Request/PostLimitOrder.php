@@ -32,7 +32,7 @@ class PostLimitOrder extends AbstractRequest
 
   /**
    * Client order ID.
-   * May only contain alphanumeric (0-9, a-z, or A-Z) and special characters (_ ; , . -). Maximum length: 255.
+   * May only contain alphanumeric (0-9, a-z, or A-Z) and special characters (_ ; , . -). Maximum length: 100.
    * It will be available in read endpoints, so you can use it to reconcile Luno with your internal system.
    * Values must be unique across all your successful order creation endpoint calls; trying to create an order
    * with the same `client_order_id` as one of your past orders will result in a HTTP 409 Conflict response.
@@ -53,6 +53,13 @@ class PostLimitOrder extends AbstractRequest
    * your order won't trade but will go into the order book.
    */
   protected $post_only;
+
+  /**
+   * The asset the order settles in, for a pair that settles in more than one asset (for example `ZAR` or `ZARU`).
+   * If omitted and no `counter_account_id` is given, the default wallet in the pair's counter currency is used.
+   * If `counter_account_id` is also given, that account must be in this asset.
+   */
+  protected $settlement_currency;
 
   /**
    * Side of the trigger price to activate the order. This should be set if `stop_price` is also
@@ -239,6 +246,25 @@ class PostLimitOrder extends AbstractRequest
   public function setPostOnly(bool $postOnly)
   {
     $this->post_only = $postOnly;
+  }
+
+  /**
+   * @return string
+   */
+  public function getSettlementCurrency(): string
+  {
+    if (!isset($this->settlement_currency)) {
+      return "";
+    }
+    return $this->settlement_currency;
+  }
+
+  /**
+   * @param string $settlementCurrency
+   */
+  public function setSettlementCurrency(string $settlementCurrency)
+  {
+    $this->settlement_currency = $settlementCurrency;
   }
 
   /**

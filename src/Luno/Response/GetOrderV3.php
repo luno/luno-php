@@ -12,9 +12,24 @@ class GetOrderV3 extends AbstractResponse
   protected $base;
 
   /**
-   * The base account ID used to place the order
+   * The base currency account
    */
   protected $base_account_id;
+
+  /**
+   * Why the order was cancelled. Omitted if the order was not cancelled.
+   * 
+   * <code>USER_REQUEST</code> You cancelled the order.<br>
+   * <code>IOC_UNFILLED</code> The unfilled part of an immediate-or-cancel order was cancelled.<br>
+   * <code>FOK_UNFILLED</code> A fill-or-kill order could not be filled in full.<br>
+   * <code>MARKET_UNFILLED</code> A market order could not be filled.<br>
+   * <code>POST_ONLY_WOULD_TRADE</code> A post-only order would have traded immediately.<br>
+   * <code>SELF_TRADE_PREVENTION</code> The order would have traded with your own order.<br>
+   * <code>CIRCUIT_BREAKER</code> The market's circuit breaker was triggered.<br>
+   * <code>TRADING_SUSPENDED</code> Trading in the market was suspended.<br>
+   * <code>LIQUIDATION</code> The order was cancelled by a margin liquidation.
+   */
+  protected $cancel_reason;
 
   /**
    * Client Order ID has the value that was passed in when the Order was posted.
@@ -38,7 +53,7 @@ class GetOrderV3 extends AbstractResponse
   protected $counter;
 
   /**
-   * The counter account ID used to place the order
+   * The counter currency account
    */
   protected $counter_account_id;
 
@@ -55,14 +70,24 @@ class GetOrderV3 extends AbstractResponse
   protected $expiration_timestamp;
 
   /**
-   * Base amount of fees to be charged
+   * Base amount of fees to be charged, net of any rebate earned.
+   * 
+   * A negative value means the order earned a rebate that exceeds its fees.
    */
   protected $fee_base;
 
   /**
-   * Counter amount of fees to be charged
+   * Counter amount of fees to be charged, net of any rebate earned.
+   * 
+   * A negative value means the order earned a rebate that exceeds its fees.
    */
   protected $fee_counter;
+
+  /**
+   * Leverage multiplier used for the order. Only present when the order
+   * was placed using spot margin wallets; omitted otherwise.
+   */
+  protected $leverage;
 
   /**
    * Limit price to transact
@@ -85,9 +110,30 @@ class GetOrderV3 extends AbstractResponse
   protected $pair;
 
   /**
+   * Base amount of rebate earned, this value is never negative.
+   * 
+   * Already deducted from `fee_base`. Only buy orders earn a base rebate.
+   */
+  protected $rebate_base;
+
+  /**
+   * Counter amount of rebate earned, this value is never negative.
+   * 
+   * Already deducted from `fee_counter`. Only sell orders earn a counter rebate.
+   */
+  protected $rebate_counter;
+
+  /**
+   * The currency the order settles in. Omitted for orders placed before it was recorded.
+   */
+  protected $settlement_currency;
+
+  /**
    * The intention of the order, whether to buy or sell funds in the market.
    * 
    * You can use this to determine the flow of funds in the order.
+   * BUY OrderSideBuy
+   * SELL OrderSideSell
    */
   protected $side;
 
@@ -100,11 +146,16 @@ class GetOrderV3 extends AbstractResponse
    * have taken place but the order is not filled yet.<br>
    * <code>COMPLETE</code> The order is no longer in the order book. It has
    * been settled/filled or has been cancelled.
+   * AWAITING OrderStatusAwaiting
+   * PENDING OrderStatusPending
+   * COMPLETE OrderStatusComplete
    */
   protected $status;
 
   /**
    * Direction to trigger the order
+   * ABOVE StopDirectionAbove
+   * BELOW StopDirectionBelow
    */
   protected $stop_direction;
 
@@ -125,6 +176,9 @@ class GetOrderV3 extends AbstractResponse
 
   /**
    * The order type
+   * LIMIT OrderTypeLimit
+   * MARKET OrderTypeMarket
+   * STOP_LIMIT OrderTypeStopLimit
    */
   protected $type;
   
@@ -164,6 +218,25 @@ class GetOrderV3 extends AbstractResponse
   public function setBaseAccountId(int $baseAccountId)
   {
     $this->base_account_id = $baseAccountId;
+  }
+
+  /**
+   * @return string
+   */
+  public function getCancelReason(): string
+  {
+    if (!isset($this->cancel_reason)) {
+      return "";
+    }
+    return $this->cancel_reason;
+  }
+
+  /**
+   * @param string $cancelReason
+   */
+  public function setCancelReason(string $cancelReason)
+  {
+    $this->cancel_reason = $cancelReason;
   }
 
   /**
@@ -319,6 +392,25 @@ class GetOrderV3 extends AbstractResponse
   }
 
   /**
+   * @return int
+   */
+  public function getLeverage(): int
+  {
+    if (!isset($this->leverage)) {
+      return 0;
+    }
+    return $this->leverage;
+  }
+
+  /**
+   * @param int $leverage
+   */
+  public function setLeverage(int $leverage)
+  {
+    $this->leverage = $leverage;
+  }
+
+  /**
    * @return float
    */
   public function getLimitPrice(): float
@@ -392,6 +484,63 @@ class GetOrderV3 extends AbstractResponse
   public function setPair(string $pair)
   {
     $this->pair = $pair;
+  }
+
+  /**
+   * @return float
+   */
+  public function getRebateBase(): float
+  {
+    if (!isset($this->rebate_base)) {
+      return 0;
+    }
+    return $this->rebate_base;
+  }
+
+  /**
+   * @param float $rebateBase
+   */
+  public function setRebateBase(float $rebateBase)
+  {
+    $this->rebate_base = $rebateBase;
+  }
+
+  /**
+   * @return float
+   */
+  public function getRebateCounter(): float
+  {
+    if (!isset($this->rebate_counter)) {
+      return 0;
+    }
+    return $this->rebate_counter;
+  }
+
+  /**
+   * @param float $rebateCounter
+   */
+  public function setRebateCounter(float $rebateCounter)
+  {
+    $this->rebate_counter = $rebateCounter;
+  }
+
+  /**
+   * @return string
+   */
+  public function getSettlementCurrency(): string
+  {
+    if (!isset($this->settlement_currency)) {
+      return "";
+    }
+    return $this->settlement_currency;
+  }
+
+  /**
+   * @param string $settlementCurrency
+   */
+  public function setSettlementCurrency(string $settlementCurrency)
+  {
+    $this->settlement_currency = $settlementCurrency;
   }
 
   /**

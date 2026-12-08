@@ -36,6 +36,11 @@ class CancelWithdrawal extends AbstractResponse
   protected $status;
 
   /**
+   * Transfer ID is the identifier of the Withdrawal's transfer once it completes.
+   */
+  protected $transfer_id;
+
+  /**
    * Type distinguishes between different withdrawal methods where more than one is supported
    * for the given currency.
    */
@@ -172,6 +177,25 @@ class CancelWithdrawal extends AbstractResponse
   public function setStatus(string $status)
   {
     $this->status = $status;
+  }
+
+  /**
+   * @return string
+   */
+  public function getTransferId(): string
+  {
+    if (!isset($this->transfer_id)) {
+      return "";
+    }
+    return $this->transfer_id;
+  }
+
+  /**
+   * @param string $transferId
+   */
+  public function setTransferId(string $transferId)
+  {
+    $this->transfer_id = $transferId;
   }
 
   /**

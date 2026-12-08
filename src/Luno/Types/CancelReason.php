@@ -1,0 +1,18 @@
+<?php declare(strict_types=1);
+
+namespace Luno\Types;
+
+class CancelReason
+{
+  const CIRCUIT_BREAKER = "CIRCUIT_BREAKER";
+  const FOK_UNFILLED = "FOK_UNFILLED";
+  const IOC_UNFILLED = "IOC_UNFILLED";
+  const LIQUIDATION = "LIQUIDATION";
+  const MARKET_UNFILLED = "MARKET_UNFILLED";
+  const POST_ONLY_WOULD_TRADE = "POST_ONLY_WOULD_TRADE";
+  const SELF_TRADE_PREVENTION = "SELF_TRADE_PREVENTION";
+  const TRADING_SUSPENDED = "TRADING_SUSPENDED";
+  const USER_REQUEST = "USER_REQUEST";
+}
+
+// vi: ft=php

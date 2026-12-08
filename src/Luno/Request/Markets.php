@@ -10,7 +10,7 @@ class Markets extends AbstractRequest
   protected $pair;
   
   /**
-   * @return \Luno\Types\string[]
+   * @return string[]
    */
   public function getPair(): array
   {
@@ -21,7 +21,7 @@ class Markets extends AbstractRequest
   }
 
   /**
-   * @param \Luno\Types\string[] $pair
+   * @param string[] $pair
    */
   public function setPair(array $pair)
   {
